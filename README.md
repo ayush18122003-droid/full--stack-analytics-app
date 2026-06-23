@@ -1,4 +1,5 @@
 
+// ===== backend/server.js =====
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -35,7 +36,7 @@ app.post("/api/data", async (req, res) => {
 
 server.listen(5000, () => console.log("Backend running on 5000"));
 
-
+// ===== frontend/src/App.js =====
 import React, { useEffect, useState } from "react";
 import Chart from "./Chart";
 import { io } from "socket.io-client";
@@ -73,8 +74,9 @@ function App() {
     </div>
   );
 }
-export default App
+export default App;
 
+// ===== frontend/src/Chart.js =====
 import React from "react";
 import { Bar, Line } from "react-chartjs-2";
 import { Chart as ChartJS } from "chart.js/auto";
@@ -94,6 +96,7 @@ export default function Chart({ data }) {
   );
 }
 
+// ===== frontend/src/index.js =====
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
